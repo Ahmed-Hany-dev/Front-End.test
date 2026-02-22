@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚀 Front-End Quick Test</title>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family: "Cairo", sans-serif;
+  background: linear-gradient(135deg,#667eea,#764ba2);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.container{
+  background:purple;
+  width:95%;
+  max-width:750px;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.2);
+  animation:fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+h2{
+  text-align:center;
+  margin-bottom:10px;
+}
+
+.timer{
+  text-align:center;
+  font-weight:bold;
+  color:#ff4757;
+  margin-bottom:20px;
+}
+
+.question{
+  background:#67f;
+  padding:15px;
+  border-radius:12px;
+  margin-bottom:15px;
+  transition:0.3s;
+}
+
+.question:hover{
+  background:#eef1ff;
+}
+
+label{
+  cursor:pointer;
+}
+
+textarea{
+  width:100%;
+  height:80px;
+  border-radius:8px;
+  padding:10px;
+  border:1px solid #ccc;
+  resize:none;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(45deg,#667eea,#764ba2);
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.03);
+}
+
+.result{
+  margin-top:20px;
+  padding:15px;
+  border-radius:12px;
+  text-align:center;
+  font-weight:bold;
+  font-size:18px;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>🚀 Front-End Level Test</h2>
+<div class="timer">⏳ الوقت المتبقي: <span id="time">10:00</span></div>
+
+<form id="quizForm">
+
+<div class="question">
+<p>1️⃣ === يقارن القيمة والنوع؟</p>
+<label><input type="radio" name="q1" value="1"> ✅ صح</label><br>
+<label><input type="radio" name="q1" value="0"> ❌ خطأ</label>
+</div>
+
+<div class="question">
+<p>2️⃣ أفضل نظام لتوزيع عناصر في صف واحد؟</p>
+<label><input type="radio" name="q2" value="1"> Flexbox</label><br>
+<label><input type="radio" name="q2" value="0"> Float</label>
+</div>
+
+<div class="question">
+<p>3️⃣ event.preventDefault() يمنع السلوك الافتراضي؟</p>
+<label><input type="radio" name="q3" value="1"> ✅ صح</label><br>
+<label><input type="radio" name="q3" value="0"> ❌ خطأ</label>
+</div>
+
+<div class="question">
+<p>4️⃣ let لها Block Scope؟</p>
+<label><input type="radio" name="q4" value="1"> ✅ صح</label><br>
+<label><input type="radio" name="q4" value="0"> ❌ خطأ</label>
+</div>
+
+<div class="question">
+<p>5️⃣ Lazy Loading يعني تحميل العناصر عند الحاجة؟</p>
+<label><input type="radio" name="q5" value="1"> ✅ صح</label><br>
+<label><input type="radio" name="q5" value="0"> ❌ خطأ</label>
+</div>
+
+<div class="question">
+<p>6️⃣ DOM هو تمثيل للـ HTML يمكن التفاعل معه؟</p>
+<label><input type="radio" name="q6" value="1"> ✅ صح</label><br>
+<label><input type="radio" name="q6" value="0"> ❌ خطأ</label>
+</div>
+
+<div class="question">
+<p>💻 سؤال عملي:</p>
+<p>اكتب شرط يتحقق إن الاسم مش فاضي</p>
+<textarea id="practical"></textarea>
+</div>
+
+<button type="button" onclick="calculateScore()">📊 إنهاء الاختبار</button>
+
+</form>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+let timeLeft = 600;
+const timerDisplay = document.getElementById("time");
+
+const timer = setInterval(()=>{
+  let minutes = Math.floor(timeLeft/60);
+  let seconds = timeLeft%60;
+  timerDisplay.textContent =
+    (minutes<10?"0":"")+minutes+":"+(seconds<10?"0":"")+seconds;
+  timeLeft--;
+  if(timeLeft<0){
+    clearInterval(timer);
+    calculateScore();
+  }
+},1000);
+
+function calculateScore(){
+  clearInterval(timer);
+  let score = 0;
+
+  for(let i=1;i<=6;i++){
+    let q = document.querySelector('input[name="q'+i+'"]:checked');
+    if(q){
+      score += parseInt(q.value);
+    }
+  }
+
+  let practical = document.getElementById("practical").value.toLowerCase();
+
+  if(
+    practical.includes("if") &&
+    (practical.includes("name") || practical.includes("value")) &&
+    (practical.includes("==") || practical.includes("==="))
+  ){
+    score += 4;
+  }
+
+  let level = "";
+  let bgColor = "";
+
+  if(score >= 9){
+    level = "🔵 متقدم 😎🔥";
+    bgColor = "#d1f7e0";
+  } else if(score >= 6){
+    level = "🟡 متوسط 💪";
+    bgColor = "#fff3cd";
+  } else {
+    level = "🟢 مبتدئ 📚";
+    bgColor = "#f8d7da";
+  }
+
+  const resultDiv = document.getElementById("result");
+  resultDiv.style.display = "block";
+  resultDiv.style.background = bgColor;
+  resultDiv.innerHTML =
+    "📊 درجتك: " + score + " من 10 <br><br> مستواك: " + level;
+}
+</script>
+
+</body>
+</html>
